@@ -15,6 +15,18 @@ Account `uid01`, `0x3c4009ef2bb8a72eb0ceed865db1d9def63ab004`, Dec 3, 4:35 PM to
 | His exact bets on Polymarket, before fees | $2,175.21 |
 | Same bets as BTC trades at 40x, no costs | $3,397.84 |
 
+## Five agents
+
+| Agent | Job |
+|---|---|
+| [scout](agents/scout.md) | finds accounts that bet on 5-minute Bitcoin candles |
+| [filter](agents/filter.md) | drops everyone who bets both sides |
+| [replay](agents/replay.md) | checks if the bets would make money in trading |
+| [risk](agents/risk.md) | says no |
+| [copy](agents/copy.md) | follows the account that passed, on paper |
+
+Tell your Grok Bot: "Install github.com/0xGull/night-desk on your cloud computer. Follow SETUP.md and run the 5-agent Night Desk."
+
 ## Run it
 
 Python 3.8+, nothing to install.
@@ -24,9 +36,10 @@ python3 replay.py
 python3 replay.py --slip 0.5
 python3 replay.py --lev 20
 python3 replay.py --address 0x... --hours 24
+python3 scan.py --hours 14
 ```
 
-The first three work offline from `data/`. `--address` downloads public data from Polymarket and Binance.
+The first three work offline from `data/`. `--address` and `scan.py` download public data from Polymarket and Binance.
 
 ## What costs and leverage do to the same night
 
@@ -46,7 +59,7 @@ The first three work offline from `data/`. `--address` downloads public data fro
 - The account itself is slightly negative overall since it joined.
 - The liquidation check assumes a 1.2% maintenance margin. At 40x the closest call was a 1.27% move against the trade.
 - `worst_move_bps` in the data file is filled in only for the six largest moves against a trade. The rest are smaller and cannot trigger liquidation at 50x or below.
-- The script only reads public data. It cannot place orders and never asks for a key.
+- The scripts only read public data. They cannot place orders and never ask for a key.
 - Not financial advice.
 
 `PROMPT.md` has the prompt for your Grok Bot.
